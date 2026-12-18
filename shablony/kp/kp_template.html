@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Коммерческое предложение КликСтар</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;800&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+@page{size:A4;margin:0}
+:root{--navy:#141C8F;--blue:#2233F0;--ink:#0C0E22;--ink2:#2A2E52;--muted:#565B76;--rule:#DADDEB;--wash:#EEF0F8;--star:#FFD02B}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:10.5pt/1.5 "Onest",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:0 16mm}
+.page:last-child{page-break-after:auto}
+.top{margin:0 -16mm;padding:11mm 16mm 9mm;color:#fff;background:radial-gradient(circle at 88% 20%,rgba(255,208,43,.28),transparent 38%),linear-gradient(135deg,#141C8F,#2233F0 70%,#0C0E22)}
+.brand{display:flex;align-items:center;gap:9px;font:800 15pt/1 "Unbounded",sans-serif;letter-spacing:-.02em}
+.brand svg{width:26px;height:26px}
+.top h1{font:600 21pt/1.15 "Unbounded",sans-serif;margin:9mm 0 3mm;letter-spacing:-.02em}
+.meta{display:flex;gap:10mm;font-size:9.5pt;color:#D7DAFF}
+.meta b{display:block;color:#fff;font-weight:600;font-size:10.5pt}
+h2{font:600 12pt/1.2 "Unbounded",sans-serif;color:var(--navy);margin:8mm 0 3mm;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:9px;height:9px;background:var(--star);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);transform:scale(1.9)}
+p{margin:0 0 2.5mm;color:var(--ink2)}
+.cards{display:grid;gap:3mm}
+.card{border:1px solid var(--rule);border-radius:3mm;padding:4mm 5mm;background:#fff}
+.card b{font-weight:700;color:var(--ink);font-size:11pt}
+.card ul{margin:1.5mm 0 0;padding-left:5mm;color:var(--ink2)}
+.card li{margin:.6mm 0}
+.badge{display:inline-block;background:var(--wash);color:var(--navy);border-radius:5mm;padding:.4mm 3mm;font-size:8.5pt;font-weight:600;margin-left:2mm}
+table{width:100%;border-collapse:collapse;font-size:10pt}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:8.5pt;text-transform:uppercase;letter-spacing:.04em;padding:2mm 3mm;border-bottom:1.5px solid var(--navy)}
+td{padding:2.6mm 3mm;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{border-bottom:0;background:var(--navy);color:#fff;font-weight:700;font-size:11.5pt}
+tr.total td:first-child{border-radius:2.5mm 0 0 2.5mm}tr.total td:last-child{border-radius:0 2.5mm 2.5mm 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:9mm;margin:2mm 0;color:var(--ink2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.3mm;width:6mm;height:6mm;border-radius:50%;background:var(--blue);color:#fff;font:600 8.5pt/6mm "Unbounded",sans-serif;text-align:center}
+.note{font-size:9pt;color:var(--muted)}
+.foot{position:absolute;left:16mm;right:16mm;bottom:10mm;border-top:1px solid var(--rule);padding-top:3mm;display:flex;justify-content:space-between;font-size:9pt;color:var(--muted)}
+.foot b{color:var(--navy)}
+.sample{position:absolute;right:16mm;top:56mm;transform:rotate(8deg);border:2px solid #E0A100;color:#A35F00;border-radius:2mm;padding:1mm 4mm;font:600 9pt "Unbounded";opacity:.85;display:{{sample_display}}}
+</style></head><body>
+
+<section class="page">
+ <div class="top">
+  <div class="brand"><svg viewBox="0 0 30 30"><path d="M15 1.5l3.6 9h9.6l-7.8 5.8 3 9.4L15 20l-8.4 5.7 3-9.4L1.8 10.5h9.6z" fill="#FFD02B"/></svg>КликСтар</div>
+  <h1>Коммерческое предложение</h1>
+  <div class="meta"><div>Для<b>{{client}}</b></div><div>Дата<b>{{date}}</b></div><div>№<b>{{number}}</b></div><div>Действует до<b>{{valid_until}}</b></div></div>
+ </div>
+ <div class="sample">ОБРАЗЕЦ</div>
+
+ <h2>Как мы поняли вашу задачу</h2>
+ {{understanding}}
+
+ <h2>Что мы предлагаем</h2>
+ <div class="cards">{{offer_cards}}</div>
+
+ <h2>Сроки</h2>
+ {{timeline}}
+
+ <div class="foot"><span><b>КликСтар</b> · Хайфа</span><span>WhatsApp {{phone}} · clickster.pages.dev</span><span>1 / 2</span></div>
+</section>
+
+<section class="page">
+ <div style="height:14mm"></div>
+ <h2 style="margin-top:0">Стоимость</h2>
+ <table><thead><tr><th>Что входит</th><th class="n">Стоимость</th></tr></thead><tbody>{{price_rows}}
+ <tr class="total"><td>Итого</td><td class="n">{{total}}</td></tr></tbody></table>
+ <p class="note" style="margin-top:3mm">{{price_note}}</p>
+
+ <h2>Как оплачиваем</h2>
+ <p>{{payment}}</p>
+
+ <div class="two">
+  <div><h2>Что нужно от вас</h2>{{from_you}}</div>
+  <div><h2>Что не входит</h2>{{not_included}}</div>
+ </div>
+
+ <h2>Что дальше</h2>
+ <ol class="steps">{{next_steps}}</ol>
+
+ <div class="foot"><span><b>КликСтар</b> · Хайфа</span><span>WhatsApp {{phone}} · clickster.pages.dev</span><span>2 / 2</span></div>
+</section>
+</body></html>
